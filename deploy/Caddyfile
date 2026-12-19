@@ -92,3 +92,22 @@ admin.alcha.dev {
 	@index path /index.html
 	header @index Cache-Control "no-cache"
 }
+
+# Site blocks for a Caddy that another stack owns (see docker-compose.shared.yml).
+# Paste them into that Caddyfile as they are, then reload it. Our containers are
+# reached by their tomo-* aliases on the shared Docker network.
+
+chat.alcha.dev {
+	reverse_proxy /graphql tomo-backend:3000
+	reverse_proxy tomo-frontend:80
+}
+
+chat-admin.alcha.dev {
+	reverse_proxy /graphql tomo-backend:3000
+	reverse_proxy tomo-admin:80
+}
+
+chat-api.alcha.dev {
+	# Meta webhooks: https://chat-api.alcha.dev/webhooks/meta
+	reverse_proxy tomo-backend:3000
+}
