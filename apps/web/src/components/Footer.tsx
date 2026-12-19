@@ -1,6 +1,7 @@
 import type { HomeSectionKey, Locale, SiteChrome, SiteSettings } from '@alcha/shared';
 import { Link } from '@/i18n/navigation';
 import { cmsAttrs } from '@/lib/cms';
+import { legalLine, PRODUCTS } from '@/lib/legal';
 import { Logo } from './Logo';
 
 interface SocialLink {
@@ -84,6 +85,16 @@ export function Footer({
           )}
         </nav>
 
+        <div className="site-footer__col">
+          <p className="site-footer__heading">{locale === 'ru' ? 'Продукты' : 'Products'}</p>
+          {PRODUCTS.map((p) => (
+            <a key={p.href} className="site-footer__link" href={p.href}>
+              {p.label}
+              <span className="site-footer__note">{p.description[locale]}</span>
+            </a>
+          ))}
+        </div>
+
         {socials.length > 0 && (
           <div className="site-footer__col">
             <p className="site-footer__heading" {...cms.field(cms.chrome('footerContactsHeading'))}>
@@ -112,6 +123,8 @@ export function Footer({
         <span className="mono" {...cms.field(cms.chrome('footerMadeIn'))}>
           {chrome.footerMadeIn}
         </span>
+        {/* The legal entity, exactly as on the certificate: Meta verification checks it. */}
+        <p className="site-footer__legal">{legalLine(locale).join(' · ')}</p>
       </div>
     </footer>
   );

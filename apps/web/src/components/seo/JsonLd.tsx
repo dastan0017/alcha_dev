@@ -1,5 +1,6 @@
 import type { HomeResponse, Locale, PricingPlan, Project, SiteSettings } from '@alcha/shared';
 import { env, SITE_ALTERNATE_NAMES, SITE_NAME } from '@/lib/env';
+import { LEGAL } from '@/lib/legal';
 
 function JsonLdScript({ data }: { data: unknown }) {
   return (
@@ -60,6 +61,8 @@ function businessNode(settings: SiteSettings, locale: Locale, description: strin
     '@id': BUSINESS_ID,
     name: SITE_NAME,
     alternateName: SITE_ALTERNATE_NAMES,
+    legalName: LEGAL.name[locale],
+    taxID: LEGAL.taxId || undefined,
     url: ROOT_URL,
     logo: { '@type': 'ImageObject', url: LOGO_URL, width: 512, height: 512 },
     image: LOGO_URL,
