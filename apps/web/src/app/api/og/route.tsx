@@ -18,7 +18,7 @@ async function loadFont(weight: number, text: string): Promise<ArrayBuffer | nul
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const title = (searchParams.get('title') || 'alcha.dev').slice(0, 120);
-  const glyphs = `${title}alcha.dev САЙТЫ CRM ПОД КЛЮЧ Bishkek Kyrgyzstan`;
+  const glyphs = `${title}alcha.dev САЙТЫ ДЛЯ БИЗНЕСА Bishkek Kyrgyzstan`;
 
   const [regular, bold] = await Promise.all([loadFont(500, glyphs), loadFont(800, glyphs)]);
   const fonts: { name: string; data: ArrayBuffer; weight: number; style: string }[] = [];
@@ -47,7 +47,7 @@ export async function GET(request: Request) {
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 22, letterSpacing: 4, color: '#C4B0FF' }}>
-            САЙТЫ · CRM · ПОД КЛЮЧ
+            САЙТЫ ДЛЯ БИЗНЕСА
           </div>
           <div
             style={{

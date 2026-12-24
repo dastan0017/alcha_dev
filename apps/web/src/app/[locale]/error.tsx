@@ -4,11 +4,7 @@ import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import styles from './error.module.css';
 
-/**
- * Page-level boundary. Reached when a page render throws — in practice when the API is
- * unreachable and lib/content.ts rethrows instead of caching blank copy. [locale]/layout
- * has already rendered, so NextIntlClientProvider is mounted and translations work.
- */
+/** Page-level boundary: [locale]/layout has already rendered, so translations work. */
 export default function LocaleError({
   error,
   reset,

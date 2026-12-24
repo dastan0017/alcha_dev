@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import type { Locale } from '@alcha/shared';
+import type { Locale } from '@/i18n/routing';
 import { env, SITE_NAME } from './env';
 
 const OG_LOCALE: Record<Locale, string> = { ru: 'ru_RU', en: 'en_US' };

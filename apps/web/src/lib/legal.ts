@@ -1,4 +1,4 @@
-import type { Locale } from '@alcha/shared';
+import type { Locale } from '@/i18n/routing';
 
 /**
  * The legal entity behind the brand, spelled exactly as on the registration

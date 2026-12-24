@@ -1,4 +1,5 @@
-import type { HomeResponse, Locale, PricingPlan, Project, SiteSettings } from '@alcha/shared';
+import type { Locale } from '@/i18n/routing';
+import { CONTACT, texts, WORK_MEDIA, type Work } from '@/content/site';
 import { env, SITE_ALTERNATE_NAMES, SITE_NAME } from '@/lib/env';
 import { LEGAL } from '@/lib/legal';
 
@@ -21,41 +22,30 @@ const LOGO_URL = `${env.siteUrl}/brand/logo-512.png`;
  * business node they told search engines «alcha.dev» is a personal account, and a
  * personal Instagram is no evidence for either.
  */
-function personSameAs(settings: SiteSettings): string[] {
-  return [settings.github, settings.linkedin, settings.telegram].filter(Boolean);
-}
-
-/** «от $1 500» / «from $1,500» → 1500. */
-function minPrice(label: string): number | undefined {
-  const match = label.match(/\d[\d\s,.]*/);
-  if (!match) return undefined;
-  const value = Number(match[0].replace(/[\s,.]/g, ''));
-  return Number.isFinite(value) && value > 0 ? value : undefined;
-}
+const PERSON_SAME_AS = [CONTACT.github, CONTACT.linkedin, CONTACT.telegram];
 
 function homeUrl(locale: Locale): string {
   return locale === 'ru' ? ROOT_URL : `${env.siteUrl}/en`;
 }
 
-function offerCatalog(plans: PricingPlan[], locale: Locale) {
+function offerCatalog(locale: Locale) {
   return {
     '@type': 'OfferCatalog',
     name: locale === 'ru' ? 'Услуги' : 'Services',
-    itemListElement: plans.map((plan) => ({
+    itemListElement: texts[locale].prices.plans.map((plan) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: plan.name, description: plan.description },
+      itemOffered: { '@type': 'Service', name: plan.name, description: plan.p },
       // «от $300» is a floor, not a price: minPrice says exactly that.
       priceSpecification: {
         '@type': 'PriceSpecification',
-        minPrice: minPrice(plan.priceLabel),
+        minPrice: plan.usd,
         priceCurrency: 'USD',
       },
     })),
   };
 }
 
-function businessNode(settings: SiteSettings, locale: Locale, description: string) {
-  const phone = settings.phone || undefined;
+function businessNode(locale: Locale) {
   return {
     '@type': 'ProfessionalService',
     '@id': BUSINESS_ID,
@@ -66,24 +56,24 @@ function businessNode(settings: SiteSettings, locale: Locale, description: strin
     url: ROOT_URL,
     logo: { '@type': 'ImageObject', url: LOGO_URL, width: 512, height: 512 },
     image: LOGO_URL,
-    description: description || undefined,
-    telephone: phone,
-    email: settings.email || undefined,
-    priceRange: settings.priceRange || undefined,
+    description: texts[locale].footer.tagline,
+    telephone: CONTACT.phone,
+    email: CONTACT.email,
+    priceRange: '$300+',
     areaServed: [
       { '@type': 'City', name: locale === 'ru' ? 'Бишкек' : 'Bishkek' },
       { '@type': 'Country', name: locale === 'ru' ? 'Кыргызстан' : 'Kyrgyzstan' },
     ],
     address: {
       '@type': 'PostalAddress',
-      addressLocality: settings.addressLocality,
-      addressRegion: settings.addressRegion || undefined,
-      addressCountry: settings.addressCountry,
+      addressLocality: 'Bishkek',
+      addressRegion: 'Chüy',
+      addressCountry: 'KG',
     },
-    contactPoint: phone && {
+    contactPoint: {
       '@type': 'ContactPoint',
-      telephone: phone,
-      email: settings.email || undefined,
+      telephone: CONTACT.phone,
+      email: CONTACT.email,
       contactType: 'sales',
       areaServed: 'KG',
       availableLanguage: ['ru', 'en'],
@@ -92,7 +82,7 @@ function businessNode(settings: SiteSettings, locale: Locale, description: strin
   };
 }
 
-function personNode(settings: SiteSettings) {
+function personNode() {
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
@@ -101,30 +91,12 @@ function personNode(settings: SiteSettings) {
     jobTitle: 'Senior Frontend Engineer',
     worksFor: { '@id': BUSINESS_ID },
     knowsAbout: ['React', 'TypeScript', 'Next.js', 'Node.js', 'NestJS', 'GraphQL'],
-    sameAs: personSameAs(settings),
+    sameAs: PERSON_SAME_AS,
   };
 }
 
-export function HomeJsonLd({
-  home,
-  description,
-  locale,
-}: {
-  home: HomeResponse;
-  /** One sentence on who the business is (the footer tagline, edited in the CMS). */
-  description: string;
-  locale: Locale;
-}) {
-  const { settings, pricingPlans, hiddenSections } = home;
-
-  // The offers of a hidden «Цены» section are left out (undefined keys drop out of the JSON).
-  const business = {
-    ...businessNode(settings, locale, description),
-    hasOfferCatalog:
-      hiddenSections.includes('pricing') || pricingPlans.length === 0
-        ? undefined
-        : offerCatalog(pricingPlans, locale),
-  };
+export function HomeJsonLd({ locale }: { locale: Locale }) {
+  const business = { ...businessNode(locale), hasOfferCatalog: offerCatalog(locale) };
 
   // Site name: Google reads `name`, then `alternateName`, from the home page only.
   const website = {
@@ -141,37 +113,28 @@ export function HomeJsonLd({
     <JsonLdScript
       data={{
         '@context': 'https://schema.org',
-        '@graph': [website, business, personNode(settings)],
+        '@graph': [website, business, personNode()],
       }}
     />
   );
 }
 
-export function WorkJsonLd({
-  project,
-  settings,
-  locale,
-}: {
-  project: Project;
-  settings: SiteSettings;
-  locale: Locale;
-}) {
-  const url = `${env.siteUrl}${locale === 'ru' ? '' : '/en'}/works/${project.slug}`;
+export function WorkJsonLd({ work, locale }: { work: Work; locale: Locale }) {
+  const url = `${env.siteUrl}${locale === 'ru' ? '' : '/en'}/works/${work.slug}`;
   const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME, item: homeUrl(locale) },
-      { '@type': 'ListItem', position: 2, name: project.title, item: url },
+      { '@type': 'ListItem', position: 2, name: work.name, item: url },
     ],
   };
   const creativeWork = {
     '@type': 'CreativeWork',
-    name: project.title,
-    headline: project.title,
-    description: project.metaLine,
+    name: work.name,
+    headline: work.name,
+    description: work.seoDescription,
     url,
-    image: project.coverImage || undefined,
-    keywords: project.techChips.join(', '),
+    image: `${env.siteUrl}${WORK_MEDIA[work.slug].cover}`,
     creator: { '@id': BUSINESS_ID },
     author: { '@id': PERSON_ID },
     inLanguage: locale,
@@ -180,7 +143,7 @@ export function WorkJsonLd({
     <JsonLdScript
       data={{
         '@context': 'https://schema.org',
-        '@graph': [breadcrumb, creativeWork, personNode(settings)],
+        '@graph': [breadcrumb, creativeWork, personNode()],
       }}
     />
   );

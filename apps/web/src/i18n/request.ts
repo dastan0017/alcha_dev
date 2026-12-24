@@ -1,6 +1,5 @@
 import { getRequestConfig } from 'next-intl/server';
-import { isLocale } from '@alcha/shared';
-import { routing } from './routing';
+import { isLocale, routing } from './routing';
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;

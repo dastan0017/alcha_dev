@@ -2,13 +2,12 @@
 
 import NextLink from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { LOCALES } from '@alcha/shared';
 import { getPathname, usePathname } from '@/i18n/navigation';
-import { LOCALE_NAV_ATTR } from '@/lib/cms';
+import { LOCALES } from '@/i18n/routing';
 
 /**
  * Real links, not buttons: they are the only crawlable path between the RU and EN
- * versions of a page. The CRM preview still swallows them via `data-locale-nav`.
+ * versions of a page.
  * A plain Next link to the final URL: next-intl's `<Link locale>` writes `/ru/…`
  * for the default locale, which now 308s to the unprefixed path.
  */
@@ -35,7 +34,6 @@ export function LocaleSwitch() {
             hrefLang={locale}
             replace
             className="locale-switch__btn"
-            {...{ [LOCALE_NAV_ATTR]: href }}
           >
             {t(locale)}
           </NextLink>

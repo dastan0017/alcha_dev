@@ -1,34 +1,24 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
-import { isLocale, type Locale } from '@alcha/shared';
-import { getChrome, getHome } from '@/lib/content';
-import { getPreview } from '@/lib/preview';
+import { Link } from '@/i18n/navigation';
+import { isLocale, type Locale } from '@/i18n/routing';
+import { texts, whatsappLink, WORK_MEDIA } from '@/content/site';
+import { LEGAL, PRODUCTS } from '@/lib/legal';
 import { buildMetadata } from '@/lib/seo';
-import { Hero } from '@/components/home/Hero';
-import { Process } from '@/components/home/Process';
-import { Works } from '@/components/home/Works';
-import { OwnProduct } from '@/components/home/OwnProduct';
-import { Pricing } from '@/components/home/Pricing';
-import { CtaBanner } from '@/components/shared/CtaBanner';
+import { ContactBand } from '@/components/ContactBand';
+import { controlArt, PlanArt, stepArt } from '@/components/home/art';
+import { Changes } from '@/components/home/Changes';
+import { Demo } from '@/components/home/Demo';
 import { HomeJsonLd } from '@/components/seo/JsonLd';
+import styles from '@/components/home/home.module.css';
 
 type Params = { params: Promise<{ locale: string }> };
 
-export const revalidate = 3600;
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { locale } = await params;
-  const typed = locale as Locale;
-  const { seo } = await getHome(typed);
-  return buildMetadata({
-    title: seo.title,
-    description: seo.description,
-    keywords: seo.keywords,
-    path: '/',
-    locale: typed,
-    ogImageUrl: seo.ogImageUrl,
-  });
+  const locale = (await params).locale as Locale;
+  return buildMetadata({ ...texts[locale].seo, path: '/', locale });
 }
 
 export default async function HomePage({ params }: Params) {
@@ -37,57 +27,182 @@ export default async function HomePage({ params }: Params) {
     notFound();
   }
   setRequestLocale(locale);
-  const typed: Locale = locale;
-  const [home, chrome, { enabled: preview }] = await Promise.all([
-    getHome(typed),
-    getChrome(typed),
-    getPreview(),
-  ]);
-  const { hiddenSections } = home;
+  const t = texts[locale];
+  const steps = stepArt(t.steps);
+  const controls = controlArt(t.control);
 
   return (
     <>
-      <HomeJsonLd home={home} description={chrome.footerTagline} locale={typed} />
-      <Hero
-        content={home.content}
-        worksHidden={hiddenSections.includes('works')}
-        preview={preview}
-        locale={typed}
-      />
-      <Process
-        content={home.content}
-        steps={home.processSteps}
-        hidden={hiddenSections.includes('process')}
-        preview={preview}
-        locale={typed}
-      />
-      <Works
-        content={home.content}
-        projects={home.projects}
-        chrome={chrome}
-        hidden={hiddenSections.includes('works')}
-        preview={preview}
-        locale={typed}
-      />
-      <OwnProduct locale={typed} />
-      <Pricing
-        content={home.content}
-        plans={home.pricingPlans}
-        hidden={hiddenSections.includes('pricing')}
-        preview={preview}
-        locale={typed}
-      />
-      <CtaBanner
-        title={home.content.ctaTitle}
-        subtitle={home.content.ctaSubtitle}
-        telegramLabel={home.content.ctaTelegramLabel}
-        whatsappLabel={home.content.ctaWhatsappLabel}
-        telegramUrl={home.settings.telegram}
-        whatsappUrl={home.settings.whatsapp}
-        email={home.settings.email}
-        preview={preview}
-        locale={typed}
-      />
+      <HomeJsonLd locale={locale} />
+
+      <section className={styles.hero}>
+        <div className="container">
+          <div>
+            {/* The topic line is what people search for, so it is part of the heading. */}
+            <h1>
+              <span className={styles.topic}>{t.hero.topic}</span>
+              <span className="sr-only">. </span>
+              {t.hero.title}
+            </h1>
+            <p className={styles.lead}>{t.hero.lead}</p>
+            <div className={styles.go}>
+              <a className="btn btn--primary" href={whatsappLink(t.hello)}>
+                {t.hero.cta}
+              </a>
+              <a className={styles.more} href="#how">
+                {t.hero.more}
+              </a>
+            </div>
+          </div>
+          <Demo locale={locale} />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className="container">
+          <h2>{t.gain.title}</h2>
+          <Changes rows={t.gain.rows} now={t.gain.now} then={t.gain.then} />
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.tint}`} id="how">
+        <div className="container">
+          <h2>{t.steps.title}</h2>
+          <ol className={styles.steps}>
+            {t.steps.items.map((step, i) => (
+              <li key={step.h}>
+                <div className={styles.art} aria-hidden="true">
+                  {steps[i]}
+                </div>
+                <h3>
+                  {i + 1}. {step.h}
+                </h3>
+                <p>{step.p}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.dark}`}>
+        <div className="container">
+          <h2>{t.control.title}</h2>
+          <ul className={styles.controls}>
+            {t.control.items.map((item, i) => (
+              <li key={item.h}>
+                <div className={styles.art} aria-hidden="true">
+                  {controls[i]}
+                </div>
+                <h3>{item.h}</h3>
+                <p>{item.p}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section} id="works">
+        <div className="container">
+          <h2>{t.works.title}</h2>
+          <ul className={styles.works}>
+            {t.works.items.map((work) => (
+              <li key={work.slug}>
+                <Link href={`/works/${work.slug}`}>
+                  <span className={styles.cover}>
+                    <Image
+                      src={WORK_MEDIA[work.slug].cover}
+                      alt={`${work.name}: ${t.works.cover}`}
+                      fill
+                      sizes="(max-width: 760px) 100vw, 600px"
+                    />
+                  </span>
+                  <h3>
+                    {work.name}. {work.title}
+                  </h3>
+                  <p>{work.line}</p>
+                  <span className={styles.open}>{t.works.open}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* Names the legal entity next to the link on purpose: a Meta App Review reviewer
+              has to see that the app belongs to the verified business. */}
+          <article className={styles.product} id="products">
+            <div>
+              <p className={styles.label}>{t.product.label}</p>
+              <h3>{t.product.title}</h3>
+              <p>{t.product.line}</p>
+              <a className="btn btn--primary" href={PRODUCTS[0].href}>
+                {t.product.open}
+              </a>
+              <p className={styles.small}>
+                {t.product.owner.replace('{name}', LEGAL.name[locale])}
+              </p>
+            </div>
+            <Image
+              src="/products/tomo-chat.webp"
+              alt={t.product.alt}
+              width={1200}
+              height={932}
+              sizes="(max-width: 900px) 100vw, 620px"
+            />
+          </article>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.tint}`} id="pricing">
+        <div className="container">
+          <h2>{t.prices.title}</h2>
+          <ul className={styles.plans}>
+            {t.prices.plans.map((plan, i) => (
+              <li key={plan.name} className={i === 1 ? styles.best : undefined}>
+                {i === 1 && <span className={styles.tag}>{t.prices.best}</span>}
+                <PlanArt kind={i} />
+                <h3>{plan.name}</h3>
+                <p>{plan.p}</p>
+                <p className={styles.price}>
+                  {t.prices.from} <b>${plan.usd.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US', { useGrouping: true })}</b>
+                </p>
+                <p className={styles.term}>{plan.term}</p>
+                <a
+                  className={`btn ${i === 1 ? 'btn--primary' : 'btn--ghost'}`}
+                  href={whatsappLink(t.prices.ask.replace('{plan}', plan.name))}
+                >
+                  {t.prices.cta}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.pay}>
+            <h3>{t.prices.pay}</h3>
+            <ol>
+              {t.prices.parts.map((part) => (
+                <li key={part.when} style={{ flexGrow: part.share }}>
+                  <b>{part.share}%</b>
+                  {part.when}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={`container ${styles.faq}`}>
+          <h2>{t.faq.title}</h2>
+          <div>
+            {t.faq.items.map(([question, answer], i) => (
+              <details key={question} open={i === 0}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ContactBand locale={locale} />
     </>
   );
 }
