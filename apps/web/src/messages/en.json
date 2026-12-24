@@ -68,6 +68,20 @@
     "prev": "Previous work",
     "next": "Next work"
   },
+  "product": {
+    "eyebrow": "Our own product",
+    "heading": "TOMO Chat, a service by Alcha Dev",
+    "type": "AI assistant for WhatsApp",
+    "badge": "OWN PRODUCT",
+    "title": "Every customer message gets an answer",
+    "description": "TOMO Chat answers a business’s WhatsApp customers from its own prices, schedule and rules.",
+    "fact1": "Replies in Kyrgyz and Russian, understands voice messages",
+    "fact2": "Never guesses: when there is no answer, it calls a person",
+    "fact3": "Every conversation in one inbox, staff can step in at any time",
+    "owner": "Developed and owned by Alcha Dev, a brand of {name}.",
+    "open": "Open {site}",
+    "screenshotAlt": "TOMO Chat inbox (in Russian): a customer asks about a price and the assistant replies"
+  },
   "case": {
     "anchorsLabel": "On this page",
     "anchorSite": "The site clients see",

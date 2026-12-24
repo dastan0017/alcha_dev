@@ -8,6 +8,7 @@ import { buildMetadata } from '@/lib/seo';
 import { Hero } from '@/components/home/Hero';
 import { Process } from '@/components/home/Process';
 import { Works } from '@/components/home/Works';
+import { OwnProduct } from '@/components/home/OwnProduct';
 import { Pricing } from '@/components/home/Pricing';
 import { CtaBanner } from '@/components/shared/CtaBanner';
 import { HomeJsonLd } from '@/components/seo/JsonLd';
@@ -68,6 +69,7 @@ export default async function HomePage({ params }: Params) {
         preview={preview}
         locale={typed}
       />
+      <OwnProduct locale={typed} />
       <Pricing
         content={home.content}
         plans={home.pricingPlans}

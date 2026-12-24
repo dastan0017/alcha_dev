@@ -6,6 +6,7 @@
   padding-block: 64px;
 }
 .worksSection,
+.productSection,
 .priceSection {
   padding-block: 0 64px;
 }
@@ -1349,6 +1350,24 @@
   white-space: nowrap;
 }
 
+/* ============================================================= Own product */
+/* TOMO Chat reuses the wide project card. The shot is anchored at the top, so
+   `cover` trims only the reply box at the bottom. */
+.productShot {
+  object-position: left top;
+}
+/* Shown whole on phones too, where the project cards clamp theirs to two lines. */
+.productSection .workMeta {
+  display: block;
+  overflow: visible;
+}
+.productOwner {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
 /* ================================================================= Pricing */
 /* Design «Pricing Section Options» 1a. Mono labels port the design's `font:`
    shorthand, so they reset `line-height` to `normal` like the mock does. Text
@@ -1770,10 +1789,12 @@
     padding-block: 34px 40px;
   }
   .worksSection,
+  .productSection,
   .priceSection {
     padding-block: 0 34px;
   }
   .hero + .worksSection,
+  .hero + .productSection,
   .hero + .priceSection {
     padding-top: 34px;
   }
