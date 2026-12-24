@@ -20,6 +20,7 @@ export function whatsappLink(text: string): string {
 }
 
 type Row = readonly [when: string, now: string, then: string];
+type Pair = readonly [name: string, line: string];
 
 export interface Work {
   slug: 'chaban' | 'kit-store';
@@ -28,6 +29,10 @@ export interface Work {
   title: string;
   line: string;
   rows: readonly Row[];
+  /** Whose project it is, in two words. */
+  kind: string;
+  /** What is inside: a name and one short sentence. */
+  built: readonly Pair[];
   seoTitle: string;
   seoDescription: string;
 }
@@ -146,6 +151,15 @@ const ru = {
     cta: 'Хочу так же',
     next: 'Ещё одна работа',
     cover: 'экраны приложения',
+    facts: { kind: 'Проект', where: 'Работает на', whereValue: 'iPhone и Android', did: 'Мы сделали', didValue: 'Дизайн, разработку и запуск' },
+    builtTitle: 'Что внутри',
+    techTitle: 'На чём это сделано',
+    tech: [
+      ['React Native', 'Одно приложение сразу для iPhone и Android.'],
+      ['NestJS', 'Сервер, который принимает и хранит данные.'],
+      ['PostgreSQL', 'Надёжная база, где ничего не теряется.'],
+      ['Свой сервер', 'Проект не зависит от чужих конструкторов.'],
+    ] as readonly Pair[],
     items: [
       {
         slug: 'chaban',
@@ -156,6 +170,13 @@ const ru = {
           ['Выбрать ферму', 'Только по знакомым', 'По видео и истории'],
           ['Найти хозяйство', 'В разных соцсетях', 'На одной карте'],
           ['Написать хозяину', 'Искать контакты', 'WhatsApp прямо в профиле'],
+        ],
+        kind: 'Наш продукт',
+        built: [
+          ['Карта ферм', 'У каждого хозяйства свой профиль.'],
+          ['Родословные животных', 'Электронные и всегда под рукой.'],
+          ['Календарь ухода', 'Напоминает, что пора сделать в стаде.'],
+          ['Проверка ферм', 'Мы смотрим каждую перед публикацией.'],
         ],
         seoTitle: 'Чабан — приложение для заводчиков овец',
         seoDescription: 'Приложение для заводчиков арашанских овец: все фермы на одной карте.',
@@ -169,6 +190,13 @@ const ru = {
           ['Магазин делает заказ', 'Звонит агенту', 'Заказывает с телефона'],
           ['Заказ записан', 'В блокноте', 'В общем списке'],
           ['Менеджер узнаёт о заказе', 'От агента', 'Сразу в WhatsApp'],
+        ],
+        kind: 'Для клиента',
+        built: [
+          ['Каталог и корзина', 'Заказ как в интернет-магазине.'],
+          ['Окно для менеджеров', 'Товары, заказы и клиенты вместе.'],
+          ['Сообщения в WhatsApp', 'О каждом новом заказе.'],
+          ['Отчёты', 'Продажи и остатки на складе.'],
         ],
         seoTitle: 'Kit Store — приложение для оптовых заказов',
         seoDescription: 'Магазины заказывают товар у поставщика с телефона, без звонков и блокнотов.',
@@ -316,6 +344,15 @@ const en: SiteText = {
     cta: 'I want this too',
     next: 'One more project',
     cover: 'app screens',
+    facts: { kind: 'Project', where: 'Runs on', whereValue: 'iPhone and Android', did: 'We did', didValue: 'Design, development and launch' },
+    builtTitle: 'What’s inside',
+    techTitle: 'What it’s built with',
+    tech: [
+      ['React Native', 'One app for both iPhone and Android.'],
+      ['NestJS', 'The server that receives and keeps the data.'],
+      ['PostgreSQL', 'A reliable database where nothing gets lost.'],
+      ['Own server', 'The project doesn’t depend on a site builder.'],
+    ],
     items: [
       {
         slug: 'chaban',
@@ -326,6 +363,13 @@ const en: SiteText = {
           ['Choosing a farm', 'Only through friends', 'By its videos and history'],
           ['Finding a farm', 'Across social networks', 'On one map'],
           ['Writing to the owner', 'Looking for contacts', 'WhatsApp in the profile'],
+        ],
+        kind: 'Our own product',
+        built: [
+          ['Farm map', 'Every farm has its own profile.'],
+          ['Animal pedigrees', 'Digital and always at hand.'],
+          ['Care calendar', 'Reminds you what the herd needs.'],
+          ['Farm checks', 'We review each farm before it appears.'],
         ],
         seoTitle: 'Chaban — an app for sheep breeders',
         seoDescription: 'An app for Arashan sheep breeders: every farm on one map.',
@@ -339,6 +383,13 @@ const en: SiteText = {
           ['A shop places an order', 'Calls a sales rep', 'Orders from a phone'],
           ['The order is written down', 'In a notebook', 'In a shared list'],
           ['The manager hears of it', 'From the rep', 'On WhatsApp right away'],
+        ],
+        kind: 'Built for a client',
+        built: [
+          ['Catalogue and cart', 'Ordering works like an online shop.'],
+          ['A window for managers', 'Products, orders and customers together.'],
+          ['WhatsApp messages', 'One for every new order.'],
+          ['Reports', 'Sales and stock in the warehouse.'],
         ],
         seoTitle: 'Kit Store — an app for wholesale orders',
         seoDescription: 'Shops order from their supplier by phone, without calls or notebooks.',

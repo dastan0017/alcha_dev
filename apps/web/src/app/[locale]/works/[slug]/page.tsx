@@ -57,6 +57,20 @@ export default async function WorkPage({ params }: Params) {
           {work.name}. {work.title}
         </h1>
         <p className={styles.lead}>{work.line}</p>
+        <dl className={styles.facts}>
+          <div>
+            <dt>{t.works.facts.kind}</dt>
+            <dd>{work.kind}</dd>
+          </div>
+          <div>
+            <dt>{t.works.facts.where}</dt>
+            <dd>{t.works.facts.whereValue}</dd>
+          </div>
+          <div>
+            <dt>{t.works.facts.did}</dt>
+            <dd>{t.works.facts.didValue}</dd>
+          </div>
+        </dl>
         <Image
           src={media.cover}
           alt={`${work.name}: ${t.works.cover}`}
@@ -67,6 +81,27 @@ export default async function WorkPage({ params }: Params) {
         />
         <h2>{t.works.open}</h2>
         <Changes rows={work.rows} now={t.works.before} then={t.works.after} />
+
+        <h2>{t.works.builtTitle}</h2>
+        <ul className={styles.built}>
+          {work.built.map(([name, line]) => (
+            <li key={name}>
+              <h3>{name}</h3>
+              <p>{line}</p>
+            </li>
+          ))}
+        </ul>
+
+        {/* Real names for those who know them, plain words for everyone else. */}
+        <h2>{t.works.techTitle}</h2>
+        <ul className={styles.tech}>
+          {t.works.tech.map(([name, line]) => (
+            <li key={name}>
+              <b>{name}</b>
+              {line}
+            </li>
+          ))}
+        </ul>
         <div className={styles.go}>
           <a className="btn btn--primary" href={whatsappLink(t.hello)}>
             {t.works.cta}
