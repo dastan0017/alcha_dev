@@ -8,7 +8,7 @@ import { texts, whatsappLink, WORK_MEDIA } from '@/content/site';
 import { LEGAL, PRODUCTS } from '@/lib/legal';
 import { buildMetadata } from '@/lib/seo';
 import { ContactBand } from '@/components/ContactBand';
-import { controlArt, PlanArt, stepArt } from '@/components/home/art';
+import { controlArt, pathArt, PlanArt, stepArt } from '@/components/home/art';
 import { Changes } from '@/components/home/Changes';
 import { Demo } from '@/components/home/Demo';
 import { HomeJsonLd } from '@/components/seo/JsonLd';
@@ -30,6 +30,9 @@ export default async function HomePage({ params }: Params) {
   const t = texts[locale];
   const steps = stepArt(t.steps);
   const controls = controlArt(t.control);
+  const path = pathArt(t.hero);
+  const [edit, ...control] = t.control.items;
+  const number = (value: number) => value.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US');
 
   return (
     <>
@@ -37,24 +40,35 @@ export default async function HomePage({ params }: Params) {
 
       <section className={styles.hero}>
         <div className="container">
-          <div>
-            {/* The topic line is what people search for, so it is part of the heading. */}
-            <h1>
-              <span className={styles.topic}>{t.hero.topic}</span>
-              <span className="sr-only">. </span>
-              {t.hero.title}
-            </h1>
-            <p className={styles.lead}>{t.hero.lead}</p>
-            <div className={styles.go}>
-              <a className="btn btn--primary" href={whatsappLink(t.hello)}>
-                {t.hero.cta}
-              </a>
-              <a className={styles.more} href="#how">
-                {t.hero.more}
-              </a>
-            </div>
+          {/* The topic line is what people search for, so it is part of the heading. */}
+          <h1>
+            <span className={styles.topic}>{t.hero.topic}</span>
+            <span className="sr-only">. </span>
+            {t.hero.title}
+          </h1>
+          <p className={styles.lead}>{t.hero.lead}</p>
+          <div className={styles.go}>
+            <a className="btn btn--primary" href={whatsappLink(t.hello)}>
+              {t.hero.cta}
+            </a>
+            <a className={styles.more} href="#how">
+              {t.hero.more}
+            </a>
           </div>
-          <Demo locale={locale} />
+          {/* data-nosnippet: the sample shop must never be quoted in search as if it were alcha.dev. */}
+          <ol className={styles.path}>
+            {t.hero.path.map((label, i) => (
+              <li key={label}>
+                <div className={styles.pathArt} aria-hidden="true" data-nosnippet="">
+                  {path[i]}
+                </div>
+                <p>
+                  <span>{i + 1}</span>
+                  {label}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -87,8 +101,15 @@ export default async function HomePage({ params }: Params) {
       <section className={`${styles.section} ${styles.dark}`}>
         <div className="container">
           <h2>{t.control.title}</h2>
+          <div className={styles.tryit}>
+            <div>
+              <h3>{edit.h}</h3>
+              <p>{edit.p}</p>
+            </div>
+            <Demo locale={locale} />
+          </div>
           <ul className={styles.controls}>
-            {t.control.items.map((item, i) => (
+            {control.map((item, i) => (
               <li key={item.h}>
                 <div className={styles.art} aria-hidden="true">
                   {controls[i]}
@@ -162,7 +183,8 @@ export default async function HomePage({ params }: Params) {
                 <h3>{plan.name}</h3>
                 <p>{plan.p}</p>
                 <p className={styles.price}>
-                  {t.prices.from} <b>${plan.usd.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US', { useGrouping: true })}</b>
+                  {plan.from && `${t.prices.from} `}
+                  <b>{number(plan.som)}</b> {t.prices.currency}
                 </p>
                 <p className={styles.term}>{plan.term}</p>
                 <a

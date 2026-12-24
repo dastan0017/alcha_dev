@@ -43,17 +43,6 @@ export function stepArt(t: SiteText['steps']) {
 
 export function controlArt(t: SiteText['control']) {
   return [
-    <div key="edit" className={styles.edit}>
-      <span className={styles.editPhoto}>
-        <Bouquet kind={1} />
-      </span>
-      <span>
-        <b>{t.item}</b>
-        <s>{t.oldPrice}</s>
-        <strong>{t.newPrice}</strong>
-      </span>
-      <em>{t.save}</em>
-    </div>,
     <div key="lead" className={styles.note}>
       <svg viewBox="0 0 24 24" className={styles.bell}>
         <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9ZM10 20h4" />
@@ -80,6 +69,56 @@ export function controlArt(t: SiteText['control']) {
         </li>
       ))}
     </ul>,
+  ];
+}
+
+/** The first screen: a customer searches, sees the site, writes. */
+export function pathArt(t: SiteText['hero']) {
+  return [
+    <div key="find" className={styles.find}>
+      <span className={styles.query}>
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+        {t.query}
+      </span>
+      <span className={styles.hit}>
+        <small>{t.url}</small>
+        <b>{t.result}</b>
+        {t.resultLine}
+      </span>
+      <i />
+      <i />
+    </div>,
+    <div key="see" className={styles.shopwin}>
+      <span className={styles.winbar}>
+        <i />
+        <i />
+        <i />
+        <small>{t.url}</small>
+      </span>
+      <span className={styles.winbody}>
+        <Bouquet kind={0} />
+        <span>
+          <b>{t.item}</b>
+          <strong>{t.price}</strong>
+          <em>{t.order}</em>
+        </span>
+      </span>
+    </div>,
+    <div key="write" className={styles.notify}>
+      <b>{t.time}</b>
+      <span className={styles.note}>
+        <svg viewBox="0 0 24 24" className={styles.bell}>
+          <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9ZM10 20h4" />
+        </svg>
+        <span>
+          <b>{t.lead2}</b>
+          {t.leadText}
+        </span>
+      </span>
+    </div>,
   ];
 }
 

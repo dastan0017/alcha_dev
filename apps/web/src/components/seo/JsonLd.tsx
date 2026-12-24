@@ -38,8 +38,8 @@ function offerCatalog(locale: Locale) {
       // «от $300» is a floor, not a price: minPrice says exactly that.
       priceSpecification: {
         '@type': 'PriceSpecification',
-        minPrice: plan.usd,
-        priceCurrency: 'USD',
+        minPrice: plan.som,
+        priceCurrency: 'KGS',
       },
     })),
   };
@@ -59,7 +59,7 @@ function businessNode(locale: Locale) {
     description: texts[locale].footer.tagline,
     telephone: CONTACT.phone,
     email: CONTACT.email,
-    priceRange: '$300+',
+    priceRange: locale === 'ru' ? 'от 10 000 сом' : 'from 10,000 som',
     areaServed: [
       { '@type': 'City', name: locale === 'ru' ? 'Бишкек' : 'Bishkek' },
       { '@type': 'Country', name: locale === 'ru' ? 'Кыргызстан' : 'Kyrgyzstan' },
