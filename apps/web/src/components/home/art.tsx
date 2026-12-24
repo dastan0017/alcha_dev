@@ -3,7 +3,7 @@ import { Bouquet } from './Bouquet';
 import styles from './home.module.css';
 
 /** Small drawings beside the steps and the controls. All decorative: the caption says the same. */
-const TICK = (
+export const TICK = (
   <svg viewBox="0 0 24 24" className={styles.tick}>
     <path d="m5 12.5 5 5 9-11" />
   </svg>

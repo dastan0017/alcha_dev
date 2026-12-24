@@ -8,7 +8,7 @@ import { texts, whatsappLink, WORK_MEDIA } from '@/content/site';
 import { LEGAL, PRODUCTS } from '@/lib/legal';
 import { buildMetadata } from '@/lib/seo';
 import { ContactBand } from '@/components/ContactBand';
-import { controlArt, pathArt, PlanArt, stepArt } from '@/components/home/art';
+import { controlArt, pathArt, PlanArt, stepArt, TICK } from '@/components/home/art';
 import { Changes } from '@/components/home/Changes';
 import { Demo } from '@/components/home/Demo';
 import { HomeJsonLd } from '@/components/seo/JsonLd';
@@ -55,6 +55,10 @@ export default async function HomePage({ params }: Params) {
               {t.hero.more}
             </a>
           </div>
+          <p className={styles.incl}>
+            {TICK}
+            {t.hero.included}
+          </p>
           {/* data-nosnippet: the sample shop must never be quoted in search as if it were alcha.dev. */}
           <ol className={styles.path}>
             {t.hero.path.map((label, i) => (
@@ -154,9 +158,23 @@ export default async function HomePage({ params }: Params) {
               <p className={styles.label}>{t.product.label}</p>
               <h3>{t.product.title}</h3>
               <p>{t.product.line}</p>
-              <a className="btn btn--primary" href={PRODUCTS[0].href}>
-                {t.product.open}
-              </a>
+              <p className={styles.offerTitle}>{t.product.offerTitle}</p>
+              <ul className={styles.offers}>
+                {t.product.offers.map(([term, who]) => (
+                  <li key={term}>
+                    <b>{term}</b>
+                    {who}
+                  </li>
+                ))}
+              </ul>
+              <div className={styles.go}>
+                <a className="btn btn--primary" href={whatsappLink(t.product.tryText)}>
+                  {t.product.try}
+                </a>
+                <a className="btn btn--ghost" href={PRODUCTS[0].href}>
+                  {t.product.open}
+                </a>
+              </div>
               <p className={styles.small}>
                 {t.product.owner.replace('{name}', LEGAL.name[locale])}
               </p>
@@ -196,6 +214,24 @@ export default async function HomePage({ params }: Params) {
               </li>
             ))}
           </ul>
+          <div className={styles.included}>
+            <h3>{t.prices.includedTitle}</h3>
+            <ul>
+              {t.prices.included.map((item) => (
+                <li key={item}>
+                  {TICK}
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className={styles.gift}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3.5-6-3.500-5-1 .6 1.3 3 1 5 1Zm0 0c1.5-3.5 6-3.500 5-1-.6 1.3-3 1-5 1Z" />
+            </svg>
+            {t.prices.gift}
+            <a href="#products">{t.prices.giftMore}</a>
+          </p>
           <div className={styles.pay}>
             <h3>{t.prices.pay}</h3>
             <ol>

@@ -60,7 +60,7 @@ const ru = {
   seo: {
     title: 'Создание сайтов в Бишкеке — alcha.dev',
     description:
-      'Сайт для вашего бизнеса под ключ в Бишкеке: клиенты находят вас в Google, видят цены и пишут сами. От 10 000 сом.',
+      'Сайт для вашего бизнеса под ключ в Бишкеке: клиенты находят вас в Google, видят цены и пишут сами. SEO и запуск рекламы Google Ads входят в цену. От 10 000 сом.',
     keywords: [
       'создание сайтов Бишкек',
       'разработка сайтов Бишкек',
@@ -78,6 +78,7 @@ const ru = {
     lead: 'Клиенты находят вас в Google, видят цены и пишут сами.',
     cta: 'Хочу сайт',
     more: 'Как это работает',
+    included: 'SEO и запуск рекламы в Google входят в цену',
     path: ['Вас находят в Google', 'Видят цены и фото', 'Пишут вам сами'],
     query: 'цветы с доставкой',
     result: 'Ваш сайт',
@@ -216,6 +217,13 @@ const ru = {
     line: 'Ассистент для WhatsApp: отвечает днём и ночью, а сложное передаёт вам.',
     owner: 'Разработчик и владелец: Alcha Dev, бренд {name}.',
     open: 'Открыть chat.alcha.dev',
+    offerTitle: 'Попробуйте бесплатно',
+    offers: [
+      ['1 неделя', 'Для любого бизнеса.'],
+      ['1 месяц', 'Если сайт или приложение делаем мы.'],
+    ],
+    try: 'Хочу попробовать',
+    tryText: 'Здравствуйте! Хочу попробовать TOMO Chat.',
     alt: 'TOMO Chat: клиент спрашивает цену, ассистент отвечает',
   },
   prices: {
@@ -230,6 +238,10 @@ const ru = {
       { name: 'Сайт компании', som: 30000, from: true, term: '3–6 недель', p: 'Своя страница для каждой услуги.' },
       { name: 'Сайт + CRM', som: 100000, from: true, term: 'считаем индивидуально', p: 'Заявки и клиенты в одном окне.' },
     ],
+    includedTitle: 'В любой сайт входит',
+    included: ['Дизайн', 'SEO: настройка для Google', 'Запуск рекламы Google Ads', 'Обучение'],
+    gift: 'К любому сайту: месяц TOMO Chat бесплатно.',
+    giftMore: 'Что такое TOMO Chat',
     pay: 'Платите в три этапа',
     parts: [
       { share: 50, when: 'на старте' },
@@ -241,6 +253,7 @@ const ru = {
     title: 'Частые вопросы',
     items: [
       ['Я не разбираюсь в технике. Справлюсь?', 'Да, всё покажем за 30 минут и оставим видео.'],
+      ['Как клиенты найдут мой сайт?', 'Настраиваем его для поиска Google и запускаем рекламу Google Ads.'],
       ['За что платить потом?', 'Только за домен и сервер, напрямую и без нашей наценки.'],
       ['А если захочу уйти?', 'Сайт и доступы ваши, его сможет вести любой разработчик.'],
       ['Делаете приложения для телефона?', 'Да, например «Чабан» и Kit Store.'],
@@ -268,7 +281,7 @@ const en: SiteText = {
   seo: {
     title: 'Website Development in Bishkek — alcha.dev',
     description:
-      'A turnkey website for your business in Bishkek. Customers find you on Google, see your prices and write to you. From 10,000 som.',
+      'A turnkey website for your business in Bishkek. Customers find you on Google, see your prices and write to you. SEO and Google Ads setup are included. From 10,000 som.',
     keywords: ['website development Bishkek', 'web developer Kyrgyzstan', 'business website Bishkek'],
   },
   nav: { label: 'Sections', how: 'How it works', works: 'Work', prices: 'Prices', cta: 'Message us' },
@@ -279,6 +292,7 @@ const en: SiteText = {
     lead: 'Customers find you on Google, see your prices and write to you themselves.',
     cta: 'I want a website',
     more: 'How it works',
+    included: 'SEO and Google Ads setup are included in the price',
     path: ['People find you on Google', 'They see prices and photos', 'They write to you'],
     query: 'flower delivery',
     result: 'Your website',
@@ -417,6 +431,13 @@ const en: SiteText = {
     line: 'An assistant for WhatsApp: it answers day and night, and passes tricky questions to you.',
     owner: 'Developer and owner: Alcha Dev, a brand of {name}.',
     open: 'Open chat.alcha.dev',
+    offerTitle: 'Try it for free',
+    offers: [
+      ['1 week', 'For any business.'],
+      ['1 month', 'If we build your website or app.'],
+    ],
+    try: 'I want to try it',
+    tryText: 'Hello! I would like to try TOMO Chat.',
     alt: 'TOMO Chat: a customer asks the price, the assistant answers',
   },
   prices: {
@@ -431,6 +452,10 @@ const en: SiteText = {
       { name: 'Company website', som: 30000, from: true, term: '3–6 weeks', p: 'A separate page for each service.' },
       { name: 'Website + CRM', som: 100000, from: true, term: 'quoted individually', p: 'Requests and customers in one window.' },
     ],
+    includedTitle: 'Every website includes',
+    included: ['Design', 'SEO: set up for Google', 'Google Ads launch', 'Training'],
+    gift: 'With any website: a free month of TOMO Chat.',
+    giftMore: 'What is TOMO Chat',
     pay: 'You pay in three parts',
     parts: [
       { share: 50, when: 'at the start' },
@@ -442,6 +467,7 @@ const en: SiteText = {
     title: 'Common questions',
     items: [
       ['I’m not technical. Can I manage it?', 'Yes, we show you everything in 30 minutes and leave a video.'],
+      ['How will customers find my site?', 'We set it up for Google search and launch Google Ads for you.'],
       ['What do I pay for later?', 'Only the domain and server, paid directly with no markup from us.'],
       ['What if I want to leave?', 'The site and access are yours, so any developer can take over.'],
       ['Do you make phone apps?', 'Yes, Chaban and Kit Store, for example.'],
