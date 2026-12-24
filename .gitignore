@@ -18,9 +18,6 @@ out/
 .env.*.local
 !.env.example
 
-# Prisma
-apps/api/prisma/*.db
-
 # Logs
 *.log
 npm-debug.log*
@@ -37,6 +34,5 @@ coverage/
 !.vscode/extensions.json
 *.swp
 
-# Uploads / local S3
-.minio-data/
-uploads/
+# Database dumps copied from the server
+backups/

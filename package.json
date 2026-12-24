@@ -2,7 +2,7 @@
   "name": "alcha-dev",
   "version": "1.0.0",
   "private": true,
-  "description": "alcha.dev — portfolio & services website + CRM + API monorepo",
+  "description": "alcha.dev — the website of Alcha Dev",
   "author": "Dastan Rakhmanzhanov <hello@alcha.dev>",
   "license": "UNLICENSED",
   "packageManager": "pnpm@9.15.4",
@@ -11,7 +11,7 @@
     "pnpm": ">=9"
   },
   "scripts": {
-    "dev": "pnpm db:up && turbo run dev --parallel",
+    "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint -- --fix",
@@ -19,15 +19,7 @@
     "test": "turbo run test",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
-    "clean": "turbo run clean && rimraf node_modules",
-    "db:up": "docker compose up -d postgres",
-    "db:up:all": "docker compose up -d",
-    "db:down": "docker compose down",
-    "db:migrate": "pnpm --filter @alcha/api db:migrate",
-    "db:migrate:deploy": "pnpm --filter @alcha/api db:migrate:deploy",
-    "db:seed": "pnpm --filter @alcha/api db:seed",
-    "db:reset": "pnpm --filter @alcha/api db:reset",
-    "db:studio": "pnpm --filter @alcha/api db:studio"
+    "clean": "turbo run clean && rimraf node_modules"
   },
   "devDependencies": {
     "prettier": "^3.4.2",
